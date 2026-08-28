@@ -1,0 +1,23 @@
+{% extends "blog_estatico/base.html" %}
+
+{% block title %}Registro de Evento{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto my-10 p-6 bg-white rounded-xl shadow-md">
+    <h2 class="text-2xl font-bold text-gray-800 mb-6">Asistentes al evento</h2>
+
+    <ul class="divide-y divide-gray-200">
+        {% for asistente in asistentes %}
+        <li class="flex items-center justify-between py-3">
+            <div>
+                <p class="font-medium text-gray-900">{{ asistente.nombre }}</p>
+                <p class="text-sm text-gray-500">{{ asistente.email }}</p>
+            </div>
+            {% include "eventos/fragmento_boton.html" %}
+        </li>
+        {% empty %}
+        <li class="py-3 text-gray-500">No hay asistentes registrados todavía.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}
